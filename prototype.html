@@ -44,8 +44,7 @@
     }
     .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.02em; }
     .brand span { color: var(--gold); }
-    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    button, select {
+    button {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
@@ -78,11 +77,7 @@
       main { grid-template-columns: 1fr; }
     }
 
-    .table-area {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .table-area { display: flex; flex-direction: column; gap: 10px; }
 
     /* Opponents Bar */
     .opponents {
@@ -116,11 +111,11 @@
     .p-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
     .p-name { font-weight: 700; font-size: 0.95rem; }
     .p-tag { font-size: 0.72rem; color: var(--muted); }
-    .p-stats { font-size: 0.8rem; color: var(--muted); display: flex; gap: 10px; margin-bottom: 6px; }
+    .p-stats { font-size: 0.78rem; color: var(--muted); display: flex; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
     .p-stats b { color: var(--text); }
     .known-chips { display: flex; flex-wrap: wrap; gap: 4px; }
     .chip {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 2px 6px;
       border-radius: 4px;
       font-weight: 600;
@@ -128,8 +123,8 @@
     }
     .chip.played { opacity: 0.35; text-decoration: line-through; }
 
-    /* Prize Row */
-    .prize-bar {
+    /* Trick Cards Bar */
+    .trick-bar {
       background: var(--felt);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -140,10 +135,10 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .prize-list { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .prize-card {
-      width: 44px;
-      height: 58px;
+    .trick-list { display: flex; gap: 8px; align-items: center; }
+    .trick-pip {
+      width: 40px;
+      height: 50px;
       border-radius: 8px;
       background: #1e293b;
       border: 2px solid var(--border);
@@ -152,34 +147,55 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.05rem;
     }
-    .prize-card.current {
+    .trick-pip.current {
       border-color: var(--gold);
       background: #422006;
       color: #fde047;
       transform: scale(1.08);
       box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
     }
-    .prize-card.done { opacity: 0.35; }
-    .prize-card small { font-size: 0.6rem; font-weight: 600; color: var(--muted); }
+    .trick-pip.done { opacity: 0.35; }
+    .trick-pip small { font-size: 0.58rem; font-weight: 600; color: var(--muted); }
+
+    /* In-Trick Draft Pool */
+    .pool-bar {
+      background: #131c31;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .pool-bar.picking { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .pool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+    }
+    .pool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
 
     /* Center Trick Felt */
     .trick-felt {
       background: radial-gradient(circle at center, #1a304d 0%, var(--felt) 100%);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      min-height: 250px;
+      padding: 14px;
+      min-height: 235px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
     .trick-slots {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 10px;
       align-items: stretch;
     }
     @media (max-width: 700px) {
@@ -206,7 +222,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.7);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 14px;
@@ -214,14 +230,14 @@
       flex-wrap: wrap;
     }
 
-    /* Character Cards */
+    /* Cards */
     .card {
       border-radius: 10px;
-      padding: 10px;
+      padding: 9px;
       border: 2px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       position: relative;
       transition: transform 0.12s ease, box-shadow 0.12s ease;
       user-select: none;
@@ -233,37 +249,31 @@
     .card.Y { background: var(--yellow-bg); border-color: var(--yellow); }
     .card.G { background: var(--green-bg); border-color: var(--green); }
 
-    .card.winner-card {
-      box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(245, 158, 11, 0.45);
-    }
+    .card.winner-card { box-shadow: 0 0 0 2px var(--gold), 0 0 18px rgba(245, 158, 11, 0.45); }
+    .card.nominated-card { box-shadow: 0 0 0 2px #fde047, 0 0 16px rgba(250, 204, 21, 0.45); }
     .card.removed-card { opacity: 0.4; filter: grayscale(0.7); }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .card-val {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       background: rgba(0,0,0,0.45);
       padding: 2px 8px;
       border-radius: 6px;
-      min-width: 32px;
+      min-width: 30px;
       text-align: center;
     }
     .card-step {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       text-transform: uppercase;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
       background: rgba(255,255,255,0.12);
     }
-    .card-name { font-weight: 800; font-size: 0.95rem; }
+    .card-name { font-weight: 800; font-size: 0.9rem; }
     .card-art {
-      height: 58px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -273,18 +283,30 @@
       color: #f8fafc;
     }
     .card-art svg {
-      width: 78px;
-      height: 52px;
+      width: 74px;
+      height: 48px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
-    .card-power { font-size: 0.78rem; line-height: 1.3; color: #e2e8f0; }
+    .num-big {
+      height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 900;
+      background: rgba(0,0,0,0.18);
+      border-radius: 8px;
+    }
+    .num-big small { font-size: 0.65rem; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+    .card-power { font-size: 0.75rem; line-height: 1.28; color: #e2e8f0; }
     .card-badge {
       margin-top: auto;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 4px;
@@ -294,6 +316,7 @@
     .badge-win { background: var(--gold); color: #0f172a; }
     .badge-dead { background: #dc2626; color: white; }
     .badge-eff { background: rgba(255,255,255,0.18); color: #fff; }
+    .badge-nom { background: #fde047; color: #0f172a; }
 
     /* Your Hand */
     .hand-area {
@@ -302,25 +325,8 @@
       border-radius: 12px;
       padding: 12px;
     }
-    .hand-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .hand-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 10px;
-    }
-
-    /* Draft Overlay / Panel */
-    .draft-panel {
-      background: #172554;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      padding: 14px;
-    }
+    .hand-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .hand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
 
     /* Sidebar Log */
     aside {
@@ -336,8 +342,8 @@
     .log {
       flex: 1;
       overflow-y: auto;
-      font-size: 0.8rem;
-      line-height: 1.4;
+      font-size: 0.78rem;
+      line-height: 1.38;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -360,15 +366,8 @@
 </head>
 <body>
   <header>
-    <div class="brand">CHAOS <span>TRICKS</span> <small style="color:var(--muted);font-weight:500;">Prototype</small></div>
-    <div class="controls">
-      <label style="font-size:0.82rem;color:var(--muted);">
-        Draft:
-        <select id="draftMode">
-          <option value="winner_first">Winner-First (Standings)</option>
-          <option value="catchup">Winner 1st, Catch-Up</option>
-        </select>
-      </label>
+    <div class="brand">CHAOS <span>TRICKS</span> <small style="color:var(--muted);font-weight:500;">6-Round Escalation</small></div>
+    <div>
       <button id="btnNewGame" class="primary">New Game</button>
     </div>
   </header>
@@ -377,20 +376,20 @@
     <div class="table-area">
       <div class="opponents" id="opponents"></div>
 
-      <div class="prize-bar">
+      <div class="trick-bar">
         <div>
-          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;font-weight:700;" id="roundLabel">Round 1 / 5</div>
-          <div style="font-size:0.85rem;">Prize Row <span style="color:var(--muted);">(Win Round 5 to win the game!)</span></div>
+          <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;font-weight:700;" id="roundLabel">Round 1 / 6</div>
+          <div style="font-size:0.82rem;">Trick Cards <span style="color:var(--muted);">(Most tricks wins round • Highest Trick # breaks ties • Win Round 6!)</span></div>
         </div>
-        <div class="prize-list" id="prizeList"></div>
+        <div class="trick-list" id="trickList"></div>
       </div>
 
-      <div id="draftContainer"></div>
+      <div id="poolContainer"></div>
 
       <div class="trick-felt">
         <div class="status-banner">
-          <div id="statusText" style="font-weight:600;font-size:0.92rem;">Starting game...</div>
-          <div style="display:flex;gap:8px;">
+          <div id="statusText" style="font-weight:600;font-size:0.9rem;">Starting game...</div>
+          <div id="actionButtons" style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="btnNext" class="primary" style="display:none;">Next Trick</button>
           </div>
         </div>
@@ -401,9 +400,9 @@
         <div class="hand-head">
           <div>
             <strong>Your Hand</strong>
-            <span id="yourScore" style="margin-left:10px;font-size:0.85rem;color:var(--muted);"></span>
+            <span id="yourScore" style="margin-left:10px;font-size:0.84rem;color:var(--muted);"></span>
           </div>
-          <div id="yourHint" style="font-size:0.8rem;color:var(--gold);"></div>
+          <div id="yourHint" style="font-size:0.8rem;color:var(--gold);font-weight:600;"></div>
         </div>
         <div class="hand-grid" id="yourHand"></div>
       </div>
@@ -417,47 +416,50 @@
 
   <script>
     const INF = 1e9;
+    const COLORS = ['R', 'B', 'Y', 'G'];
+    const COLOR_NAMES = { R: 'Red', B: 'Blue', Y: 'Yellow', G: 'Green' };
+
     const ROSTER = [
       // RED
-      { id: 'Sprinter', color: 'R', base: 8, step: 'Step 3', tags: ['pos','lead'], power: 'Only wins if this card was led.' },
-      { id: 'Bouncer', color: 'R', base: 4, step: 'Step 1', tags: ['chaos','remove'], power: 'Remove the highest other card played from this trick.' },
-      { id: 'Saboteur', color: 'R', base: 3, step: 'Step 1', tags: ['chaos','cancel'], power: 'Cancel the powers of all cards played before this card.' },
-      { id: 'Giant-Slayer', color: 'R', base: 2, step: 'Step 2', tags: ['synergy','counter'], power: 'If any card with Base Value 8+ (or ∞) is in this trick, value becomes 11.' },
-      { id: 'Blitz', color: 'R', base: 5, step: 'Step 2', tags: ['tempo','early'], power: '+3 value if played 1st or 2nd in the trick.' },
-      { id: 'Rival', color: 'R', base: 4, step: 'Step 2', tags: ['synergy','color'], power: '+4 value if another Red card is in this trick.' },
-      { id: 'Hothead', color: 'R', base: 9, step: 'Step 3', tags: ['greedy','high'], power: 'Cannot win if a Blue card is in this trick.' },
-      { id: 'Showboat', color: 'R', base: 7, step: 'Post', tags: ['greedy','prize'], power: 'If this card wins a non-0 Prize, draw 1 extra Prize Card.' },
-      { id: 'Martyr', color: 'R', base: 1, step: 'Post', tags: ['chaos','punish'], power: 'If this card loses, the winner must discard 1 Prize Card.' },
+      { id: 'Sprinter', color: 'R', base: 11, step: 'Step 3', tags: ['pos','lead'], power: 'Only wins if this card was led.' },
+      { id: 'Bouncer', color: 'R', base: 5, step: 'Step 1', tags: ['chaos','remove'], power: 'Remove the highest other card played from this trick.' },
+      { id: 'Saboteur', color: 'R', base: 6, step: 'Step 1', tags: ['chaos','cancel'], power: 'Cancel the powers of all cards played before this card.' },
+      { id: 'Giant-Slayer', color: 'R', base: 2, step: 'Step 2', tags: ['synergy','counter'], power: 'If any card with Base Value 11+ (or ∞) is in this trick, value becomes 15.' },
+      { id: 'Blitz', color: 'R', base: 7, step: 'Step 2', tags: ['tempo','early'], power: '+3 value if played 1st or 2nd in the trick.' },
+      { id: 'Rival', color: 'R', base: 6, step: 'Step 2', tags: ['synergy','color'], power: '+4 value if another Red card is in this trick.' },
+      { id: 'Hothead', color: 'R', base: 13, step: 'Step 3', tags: ['greedy','high'], power: 'Cannot win if a Blue card is in this trick.' },
+      { id: 'Showboat', color: 'R', base: 8, step: 'Post', tags: ['greedy','prize'], power: 'If this card wins, it counts as 2 tricks won this round.' },
+      { id: 'Martyr', color: 'R', base: 1, step: 'Post', tags: ['chaos','punish'], power: 'If this card loses and winner has 2+ tricks, winner loses 1 trick won.' },
       // BLUE
-      { id: 'Mirror', color: 'B', base: 5, step: 'Step 1', tags: ['chaos','swap'], power: 'Swap Base Values with the card led.' },
-      { id: 'Nullifier', color: 'B', base: 6, step: 'Step 1', tags: ['chaos','cancel'], power: 'Cancel the powers of all cards played after this card.' },
-      { id: 'Frostbite', color: 'B', base: 5, step: 'Step 2', tags: ['chaos','debuff'], power: 'All other cards get -2 value (min 0).' },
-      { id: 'Tactician', color: 'B', base: 4, step: 'Step 2', tags: ['tempo','early'], power: '+2 value for each card remaining in your hand after playing this.' },
-      { id: 'Tide-Turner', color: 'B', base: 2, step: 'Step 2', tags: ['tempo','lowprize'], power: '+4 value if the current Prize Card is 0 or 1.' },
-      { id: 'Lone Wolf', color: 'B', base: 9, step: 'Step 3', tags: ['greedy','color'], power: 'Only wins if no other card in this trick shares its color.' },
-      { id: 'Anchor', color: 'B', base: 8, step: 'Step 3', tags: ['tempo','last'], power: 'Only wins if played last in this trick.' },
-      { id: 'Pacifist', color: 'B', base: 9, step: 'Step 3', tags: ['greedy','high'], power: 'Cannot win if any card with Base Value 3 or less is in this trick.' },
-      { id: 'Flipper', color: 'B', base: 6, step: 'Step 4', tags: ['chaos','invert'], power: 'Lowest eligible value wins this trick instead of highest.' },
+      { id: 'Mirror', color: 'B', base: 7, step: 'Step 1', tags: ['chaos','swap'], power: 'Swap Base Values with the card led.' },
+      { id: 'Nullifier', color: 'B', base: 8, step: 'Step 1', tags: ['chaos','cancel'], power: 'Cancel the powers of all cards played after this card.' },
+      { id: 'Frostbite', color: 'B', base: 8, step: 'Step 2', tags: ['chaos','debuff'], power: 'All other cards get -2 value (min 0).' },
+      { id: 'Tactician', color: 'B', base: 6, step: 'Step 2', tags: ['tempo','early'], power: '+1 value for each card remaining in your hand after playing this.' },
+      { id: 'Tide-Turner', color: 'B', base: 3, step: 'Step 2', tags: ['tempo','lowprize'], power: '+5 value on Trick 1 of the round.' },
+      { id: 'Lone Wolf', color: 'B', base: 12, step: 'Step 3', tags: ['greedy','color'], power: 'Only wins if no other card in this trick shares its color.' },
+      { id: 'Anchor', color: 'B', base: 11, step: 'Step 3', tags: ['tempo','last'], power: 'Only wins if played last in this trick.' },
+      { id: 'Pacifist', color: 'B', base: 13, step: 'Step 3', tags: ['greedy','high'], power: 'Cannot win if any card with Base Value 3 or less is in this trick.' },
+      { id: 'Flipper', color: 'B', base: 7, step: 'Step 4', tags: ['chaos','invert'], power: 'Lowest eligible value wins this trick instead of highest.' },
       // YELLOW
-      { id: 'Kingmaker', color: 'Y', base: 3, step: 'Step 1', tags: ['chaos','buff'], power: 'The card played immediately before this gets +4 value.' },
+      { id: 'Kingmaker', color: 'Y', base: 6, step: 'Step 1', tags: ['chaos','buff'], power: 'The card played immediately before this gets +4 value.' },
       { id: 'Infinity', color: 'Y', base: INF, step: 'Step 2/3', tags: ['greedy','high'], power: 'Value is Infinity. Cannot win if any 0, 1, or 2 Base Value is played.' },
-      { id: 'High-Roller', color: 'Y', base: 4, step: 'Step 2', tags: ['greedy','prize'], power: '+4 value if the current Prize Card is 4 or 5.' },
-      { id: 'Gambler', color: 'Y', base: 0, step: 'Step 2', tags: ['tempo','last'], power: 'If played last in this trick, its value becomes 10.' },
+      { id: 'High-Roller', color: 'Y', base: 6, step: 'Step 2', tags: ['greedy','prize'], power: '+5 value on Trick 5 (the final trick) of the round.' },
+      { id: 'Gambler', color: 'Y', base: 0, step: 'Step 2', tags: ['tempo','last'], power: 'If played last in this trick, its value becomes 14.' },
       { id: 'Underdog', color: 'Y', base: 2, step: 'Step 3', tags: ['synergy','low'], power: 'Only wins if this is the strictly lowest Base Value card.' },
-      { id: 'Tiebreaker', color: 'Y', base: 6, step: 'Step 4', tags: ['tempo','tie'], power: 'Wins any tie it is part of (instead of canceling out).' },
+      { id: 'Tiebreaker', color: 'Y', base: 9, step: 'Step 4', tags: ['tempo','tie'], power: 'Wins any tie it is part of, even if played later.' },
       { id: 'Spoiler', color: 'Y', base: 2, step: 'Post', tags: ['tempo','lead'], power: 'If this card loses, its owner still leads the next trick.' },
-      { id: 'Midas', color: 'Y', base: 7, step: 'Post', tags: ['tempo','lowprize'], power: 'If this wins a 0, 1, or 2 Prize, discard it and draw a replacement.' },
-      { id: 'Pickpocket', color: 'Y', base: 4, step: 'Post', tags: ['chaos','punish'], power: 'If this loses on a 4 or 5 Prize, draw 1 Prize Card from the deck.' },
+      { id: 'Midas', color: 'Y', base: 9, step: 'Step 2', tags: ['tempo','lowprize'], power: 'Effective value becomes 13 if any Number Card (1–12) is in this trick.' },
+      { id: 'Pickpocket', color: 'Y', base: 6, step: 'Post', tags: ['chaos','punish'], power: 'If this loses on Trick 5, steal 1 trick won from the winner.' },
       // GREEN
       { id: 'Copycat', color: 'G', base: 0, step: 'Step 1', tags: ['synergy','copy'], power: 'Copies the card played immediately before it, with +1 Base Value.' },
       { id: 'Scapegoat', color: 'G', base: 1, step: 'Step 1', tags: ['synergy','immune'], power: 'Cannot be removed or canceled by other card powers.' },
-      { id: 'Leech', color: 'G', base: 3, step: 'Step 2', tags: ['synergy','low'], power: 'Add the Base Value of the lowest other card played (∞ counts as 10).' },
-      { id: 'Crowd-Surfer', color: 'G', base: 4, step: 'Step 2', tags: ['synergy','color'], power: '+3 value for each other card sharing a color with this.' },
-      { id: 'Tax Collector', color: 'G', base: 4, step: 'Step 2', tags: ['synergy','low'], power: '+3 value for each card with Base Value 3 or less in this trick.' },
-      { id: 'Late Bloomer', color: 'G', base: 2, step: 'Step 2', tags: ['synergy','scale'], power: '+2 value for each round completed so far (+0 in R1, +8 in R5).' },
-      { id: 'Vampire', color: 'G', base: 6, step: 'Step 2', tags: ['synergy','remove'], power: '+3 value if a card was removed from this trick.' },
-      { id: 'Chameleon', color: 'G', base: 4, step: 'Step 2/3', tags: ['synergy','color','chaos'], power: 'Counts as all 4 colors (Red, Blue, Yellow, Green).' },
-      { id: 'Middleman', color: 'G', base: 7, step: 'Step 3', tags: ['tempo','mid'], power: 'Only wins if neither led nor played last.' },
+      { id: 'Leech', color: 'G', base: 4, step: 'Step 2', tags: ['synergy','low'], power: 'Add the Base Value of the lowest other card played (∞ counts as 10).' },
+      { id: 'Crowd-Surfer', color: 'G', base: 5, step: 'Step 2', tags: ['synergy','color'], power: '+3 value for each other card sharing a color with this.' },
+      { id: 'Tax Collector', color: 'G', base: 5, step: 'Step 2', tags: ['synergy','low'], power: '+3 value for each card with Base Value 3 or less in this trick.' },
+      { id: 'Late Bloomer', color: 'G', base: 4, step: 'Step 2', tags: ['synergy','scale'], power: '+1 value for each round completed so far (+0 in R1, +5 in R6).' },
+      { id: 'Vampire', color: 'G', base: 8, step: 'Step 2', tags: ['synergy','remove'], power: '+3 value if a card was removed from this trick.' },
+      { id: 'Chameleon', color: 'G', base: 5, step: 'Step 2/3', tags: ['synergy','color','chaos'], power: 'Counts as all 4 colors (Red, Blue, Yellow, Green).' },
+      { id: 'Middleman', color: 'G', base: 10, step: 'Step 3', tags: ['tempo','mid'], power: 'Only wins if neither led nor played last.' },
     ];
 
     const CARD_ART = {
@@ -499,6 +501,22 @@
       'Middleman': `<circle cx="20" cy="20" r="6"/><path d="M12 44c0-10 16-10 16 0"/><circle cx="60" cy="20" r="6"/><path d="M52 44c0-10 16-10 16 0"/><circle cx="40" cy="24" r="4.5"/><path d="M34 44c0-8 12-8 12 0"/>`,
     };
 
+    function makeNumberDeck() {
+      const spreads = {
+        R: [1, 3, 5, 7, 8, 9, 10, 12],
+        B: [1, 2, 4, 6, 8, 9, 11, 12],
+        Y: [2, 3, 4, 5, 7, 10, 11, 12],
+        G: [1, 2, 3, 5, 6, 7, 10, 11],
+      };
+      const deck = [];
+      for (const color of COLORS) {
+        for (const base of spreads[color]) {
+          deck.push({ id: `${COLOR_NAMES[color]} ${base}`, color, base, isNumber: true, tags: ['number'], power: 'Number Card' });
+        }
+      }
+      return deck;
+    }
+
     function shuffle(arr) {
       const a = [...arr];
       for (let i = a.length - 1; i > 0; i--) {
@@ -508,24 +526,21 @@
       return a;
     }
 
-    function fmtVal(v) {
-      return v >= INF ? '∞' : String(v);
-    }
+    function fmtVal(v) { return v >= INF ? '∞' : String(v); }
 
-    // Exact 4-Step Resolution Engine (matches RULES.md & sim.js)
-    function resolveTrick(plays, prizeVal, roundNum) {
+    function resolveTrick(plays, trickIdx, roundNum) {
       const n = plays.length;
       const entries = plays.map((p, idx) => ({
         player: p.player,
         card: p.card,
-        effId: p.card.id,
+        effId: p.card.isNumber ? 'Number' : p.card.id,
         pos: idx,
         baseVal: p.card.base,
         effVal: p.card.base,
         colors: [p.card.color],
         removed: false,
-        powerCanceled: false,
-        immune: p.card.id === 'Scapegoat',
+        powerCanceled: p.card.isNumber,
+        immune: !p.card.isNumber && p.card.id === 'Scapegoat',
         eligible: true,
         handRemaining: p.handRemaining,
         kingmakerBuff: 0,
@@ -540,8 +555,9 @@
           e.effId = prev.effId;
           e.baseVal = prev.baseVal >= INF ? INF : prev.baseVal + 1;
           e.effVal = e.baseVal;
+          e.powerCanceled = prev.powerCanceled;
           if (e.effId === 'Scapegoat') e.immune = true;
-          e.notes.push(`Copied ${prev.effId}`);
+          e.notes.push(`Copied ${prev.card.id}`);
         }
       }
 
@@ -550,14 +566,14 @@
         const e = entries[i];
         if (e.effId === 'Saboteur' && !e.powerCanceled) {
           for (let j = 0; j < i; j++) {
-            if (!entries[j].immune) {
+            if (!entries[j].immune && !entries[j].card.isNumber) {
               entries[j].powerCanceled = true;
               entries[j].notes.push('Canceled by Saboteur');
             }
           }
         } else if (e.effId === 'Nullifier' && !e.powerCanceled) {
           for (let j = i + 1; j < n; j++) {
-            if (!entries[j].immune) {
+            if (!entries[j].immune && !entries[j].card.isNumber) {
               entries[j].powerCanceled = true;
               entries[j].notes.push('Canceled by Nullifier');
             }
@@ -594,10 +610,7 @@
           let bestIdx = -1, bestVal = -1;
           for (let j = 0; j < n; j++) {
             if (j === i || entries[j].removed || entries[j].immune) continue;
-            if (entries[j].baseVal > bestVal) {
-              bestVal = entries[j].baseVal;
-              bestIdx = j;
-            }
+            if (entries[j].baseVal > bestVal) { bestVal = entries[j].baseVal; bestIdx = j; }
           }
           if (bestIdx !== -1) {
             entries[bestIdx].removed = true;
@@ -608,22 +621,17 @@
       }
 
       const active = entries.filter((e) => !e.removed);
-
-      // Chameleon colors
       for (const e of active) {
-        if (e.effId === 'Chameleon' && !e.powerCanceled) {
-          e.colors = ['R', 'B', 'Y', 'G'];
-        }
+        if (e.effId === 'Chameleon' && !e.powerCanceled) e.colors = ['R', 'B', 'Y', 'G'];
       }
 
       // Step 2: Modify
       for (const e of active) e.effVal = e.baseVal;
-
       for (const e of active) {
         if (e.powerCanceled) continue;
         if (e.effId === 'Infinity') e.effVal = INF;
-        else if (e.effId === 'Giant-Slayer' && active.some((o) => o.baseVal >= 8)) e.effVal = 11;
-        else if (e.effId === 'Gambler' && e.pos === n - 1) e.effVal = 10;
+        else if (e.effId === 'Giant-Slayer' && active.some((o) => o.baseVal >= 11)) e.effVal = 15;
+        else if (e.effId === 'Gambler' && e.pos === n - 1) e.effVal = 14;
       }
 
       const frostbiteCount = active.filter((e) => e.effId === 'Frostbite' && !e.powerCanceled).length;
@@ -637,9 +645,10 @@
           switch (e.effId) {
             case 'Blitz': if (e.pos <= 1) e.effVal += 3; break;
             case 'Rival': if (active.some((o) => o !== e && o.colors.includes('R'))) e.effVal += 4; break;
-            case 'Tactician': e.effVal += 2 * e.handRemaining; break;
-            case 'Tide-Turner': if (prizeVal <= 1) e.effVal += 4; break;
-            case 'High-Roller': if (prizeVal >= 4) e.effVal += 4; break;
+            case 'Tactician': e.effVal += e.handRemaining; break;
+            case 'Tide-Turner': if (trickIdx === 0) e.effVal += 5; break;
+            case 'High-Roller': if (trickIdx === 4) e.effVal += 5; break;
+            case 'Midas': if (active.some((o) => o !== e && o.card.isNumber)) e.effVal = Math.max(e.effVal, 13); break;
             case 'Leech': {
               const others = active.filter((o) => o !== e);
               if (others.length) e.effVal += Math.min(...others.map((o) => (o.baseVal >= INF ? 10 : o.baseVal)));
@@ -650,10 +659,8 @@
               e.effVal += 3 * m;
               break;
             }
-            case 'Tax Collector':
-              e.effVal += 3 * active.filter((o) => o.baseVal <= 3).length;
-              break;
-            case 'Late Bloomer': e.effVal += 2 * (roundNum - 1); break;
+            case 'Tax Collector': e.effVal += 3 * active.filter((o) => o.baseVal <= 3).length; break;
+            case 'Late Bloomer': e.effVal += roundNum - 1; break;
             case 'Vampire': if (anyRemoved) e.effVal += 3; break;
           }
         }
@@ -675,7 +682,7 @@
         }
       }
 
-      // Step 4: Compare
+      // Step 4: Compare (First played wins ties; Tiebreaker wins any tie)
       const lowestWins = active.some((e) => e.effId === 'Flipper' && !e.powerCanceled);
       const eligible = active.filter((e) => e.eligible);
       let winnerEntry = null;
@@ -690,8 +697,7 @@
           winnerEntry = tied[0];
         } else {
           const tb = tied.filter((e) => e.effId === 'Tiebreaker' && !e.powerCanceled);
-          if (tb.length === 1) winnerEntry = tb[0];
-          else deadlockReason = `Tied at ${fmtVal(target)} — all tied cards canceled!`;
+          winnerEntry = tb.length === 1 ? tb[0] : tied[0];
         }
       }
 
@@ -704,41 +710,66 @@
       return { entries, active, winnerEntry, deadlockReason, lowestWins, nextLeader };
     }
 
-    // --- BOT AI (matches sim.js profiles) ---
-    function scoreDraftCard(card, hand, profile) {
-      let s = (card.base >= INF ? 10.5 : card.base) + Math.random() * 0.4;
+    // --- SMART COUNTER-DRAFTING BOT AI ---
+    function scoreDraftCard(card, allHands, mySeat, profile) {
+      let s = (card.base >= INF ? 12.5 : card.base) + Math.random() * 0.4;
       if (profile === 'Shark' && (card.tags.includes('greedy') || card.tags.includes('high'))) s += 4;
       if (profile === 'Tactician' && (card.tags.includes('tempo') || card.tags.includes('lead') || card.tags.includes('last'))) s += 4;
       if (profile === 'Chaos' && (card.tags.includes('chaos') || card.tags.includes('punish') || card.tags.includes('remove'))) s += 4.5;
+
+      const oppCards = allHands.filter((_, idx) => idx !== mySeat).flat();
+      if (oppCards.some((c) => c.id === 'Infinity')) {
+        if (card.base <= 2) s += 5;
+        if (card.id === 'Bouncer' || card.id === 'Flipper' || card.id === 'Giant-Slayer') s += 5.5;
+      }
+      if (oppCards.some((c) => c.id === 'Pacifist') && card.base <= 3) s += 3.5;
+      if (oppCards.some((c) => c.id === 'Hothead') && (card.color === 'B' || card.id === 'Chameleon')) s += 4;
+      if (oppCards.some((c) => c.id === 'Lone Wolf') && (card.color === 'B' || card.id === 'Chameleon')) s += 4.5;
+      const oppBlueCount = oppCards.filter((c) => c.color === 'B' || c.id === 'Chameleon').length;
+      const oppLowCount = oppCards.filter((c) => c.base <= 2).length;
+      if (card.id === 'Hothead' && oppBlueCount >= 2) s -= 4.5;
+      if ((card.id === 'Infinity' || card.id === 'Pacifist') && oppLowCount >= 2) s -= 3.5;
       return s;
     }
 
-    function chooseBotCard(hand, profile, pos, nPlayers, curPrize, nextPrize, plays) {
+    function chooseBotCard(hand, profile, pos, nPlayers, trickIdx, plays, roundHands, mySeat) {
       if (hand.length === 1) return 0;
       const isLead = pos === 0, isLast = pos === nPlayers - 1;
+      const oppRemaining = roundHands.filter((_, idx) => idx !== mySeat).flat();
+      const oppRemLow2 = oppRemaining.some((c) => c.base <= 2);
+      const oppRemLow3 = oppRemaining.some((c) => c.base <= 3);
+      const oppRemBlue = oppRemaining.some((c) => c.color === 'B' || c.id === 'Chameleon');
+      const oppRemBouncer = oppRemaining.some((c) => c.id === 'Bouncer' || c.id === 'Flipper');
+
       let bestIdx = 0, bestScore = -1e9;
       for (let i = 0; i < hand.length; i++) {
         const c = hand[i];
-        const val = c.base >= INF ? 12 : c.base;
+        const val = c.base >= INF ? 16 : c.base;
         let s = Math.random() * 0.5;
-        if (c.id === 'Sprinter') s += isLead ? 6 : -20;
-        if (c.id === 'Anchor') s += isLast ? 6 : -20;
-        if (c.id === 'Middleman') s += (!isLead && !isLast) ? 5 : -20;
-        if (c.id === 'Gambler') s += isLast ? 7 : -12;
-        if (c.id === 'Copycat') s += isLead ? -15 : (plays[pos - 1].card.base >= 7 ? 8 : 0);
-
-        const highP = curPrize >= 4, lowP = curPrize <= 1;
-        if (profile === 'Shark') {
-          s += highP ? val * 1.5 : lowP ? -val * 1.2 : val * 0.4;
-        } else if (profile === 'Tactician') {
-          const wantLead = lowP && nextPrize >= 4 && hand.some((h) => h.id === 'Sprinter' || h.id === 'Blitz');
-          s += (highP || wantLead) ? val * 1.2 : -val * 0.8;
+        if (c.isNumber) {
+          s += val * 0.85;
         } else {
-          const maxP = plays.length ? Math.max(...plays.map((p) => p.card.base)) : 0;
-          if (c.id === 'Bouncer' && maxP >= 8) s += 12;
-          if (c.id === 'Flipper' && maxP >= 7) s += 10;
-          if (c.id === 'Pickpocket' && highP) s += 8;
-          s += highP ? val * 0.9 : -val * 0.5;
+          if (c.id === 'Sprinter') s += isLead ? 7 : -25;
+          if (c.id === 'Anchor') s += isLast ? 7 : -25;
+          if (c.id === 'Middleman') s += (!isLead && !isLast) ? 6 : -25;
+          if (c.id === 'Gambler') s += isLast ? 9 : -15;
+          if (c.id === 'Copycat') s += isLead ? -18 : (plays[pos - 1].card.base >= 9 ? 9 : 0);
+          if (c.id === 'Tide-Turner') s += trickIdx === 0 ? 7 : -3;
+          if (c.id === 'High-Roller') s += trickIdx === 4 ? 7 : -3;
+          if (c.id === 'Tactician') s += (hand.length - 1) * 1.2;
+
+          // Counter-holding
+          if (c.id === 'Infinity') s += (!oppRemLow2 && !oppRemBouncer) ? 12 : (trickIdx < 4 ? -6 : 0);
+          if (c.id === 'Pacifist') s += (!oppRemLow3 && !oppRemBouncer) ? 10 : (trickIdx < 4 ? -6 : 0);
+          if (c.id === 'Hothead' || c.id === 'Lone Wolf') s += (!oppRemBlue && !oppRemBouncer) ? 10 : (trickIdx < 4 ? -6 : 0);
+
+          if (profile === 'Chaos') {
+            const maxP = plays.length ? Math.max(...plays.map((p) => p.card.base)) : 0;
+            if (c.id === 'Bouncer' && maxP >= 11) s += 12;
+            if (c.id === 'Flipper' && maxP >= 10) s += 10;
+            if (c.id === 'Giant-Slayer' && maxP >= 11) s += 12;
+          }
+          s += val * 0.8;
         }
         if (s > bestScore) { bestScore = s; bestIdx = i; }
       }
@@ -765,40 +796,41 @@
 
     function startNewGame() {
       document.getElementById('log').innerHTML = '';
-      const charDeck = shuffle(ROSTER);
-      const hands = [[], [], [], []];
-      for (let p = 0; p < 4; p++) hands[p].push(charDeck.pop());
-
       G = {
         gameId: ++gameSeq,
-        charDeck,
-        hands,
-        roundHands: [],
-        wonPrizes: [[], [], [], []],
+        charDeck: shuffle(ROSTER),
+        hands: [[], [], [], []],
+        roundHands: [[], [], [], []],
+        tricksWon: [0, 0, 0, 0],
+        trickCardsWon: [[], [], [], []],
         round: 1,
         trick: 0,
-        prizeDeck: [],
-        roundPrizes: [],
         trickLeader: Math.floor(Math.random() * 4),
+        pool: [],
+        draftedThisRound: [false, false, false, false],
+        nominatedIdx: -1,
         plays: [],
         turnOffset: 0,
-        phase: 'play', // 'play' | 'trick_done' | 'draft' | 'gameover'
+        phase: 'nominate', // 'nominate' | 'play' | 'elect' | 'trick_done' | 'gameover'
         lastResult: null,
-        draftPool: [],
-        draftOrder: [],
-        draftCursor: 0,
+        pendingDraftCard: null,
       };
-      addLog(`New game started! ${PLAYERS[G.trickLeader].name} leads Round 1.`, 'round');
+      addLog(`New game started! ${PLAYERS[G.trickLeader].name} leads Round 1 (5 Number Cards, 0 Characters).`, 'round');
       startRound();
     }
 
     function startRound() {
-      const deck = [];
-      for (let v = 0; v <= 5; v++) for (let k = 0; k < 3; k++) deck.push(v);
-      G.prizeDeck = shuffle(deck);
-      G.roundPrizes = G.prizeDeck.splice(0, G.round);
-      G.roundHands = G.hands.map((h) => [...h]);
-      G.wonPrizes = [[], [], [], []];
+      const numDeck = shuffle(makeNumberDeck());
+      const numCount = 6 - G.round; // 5..0
+      G.roundHands = G.hands.map((h) => {
+        const dealt = [];
+        for (let i = 0; i < numCount; i++) dealt.push(numDeck.pop());
+        return [...h, ...dealt];
+      });
+      G.tricksWon = [0, 0, 0, 0];
+      G.trickCardsWon = [[], [], [], []];
+      G.pool = G.round < 6 ? Array.from({ length: 5 }, () => G.charDeck.pop()) : [];
+      G.draftedThisRound = [false, false, false, false];
       G.trick = 0;
       startTrick();
     }
@@ -806,8 +838,48 @@
     function startTrick() {
       G.plays = [];
       G.turnOffset = 0;
-      G.phase = 'play';
       G.lastResult = null;
+      G.nominatedIdx = -1;
+      G.pendingDraftCard = null;
+
+      const needDraft = G.round < 6 && G.draftedThisRound.some((d) => !d) && G.pool.length > 0;
+      if (needDraft) {
+        G.phase = 'nominate';
+        render();
+        if (G.trickLeader !== 0) {
+          const myGameId = G.gameId;
+          setTimeout(() => {
+            if (G.gameId !== myGameId || G.phase !== 'nominate') return;
+            const p = G.trickLeader;
+            let bestIdx = 0;
+            if (!G.draftedThisRound[p]) {
+              let bestS = -1e9;
+              G.pool.forEach((c, i) => {
+                const sc = scoreDraftCard(c, G.hands, p, PLAYERS[p].profile);
+                if (sc > bestS) { bestS = sc; bestIdx = i; }
+              });
+            } else {
+              let worstS = 1e9;
+              G.pool.forEach((c, i) => {
+                const sc = scoreDraftCard(c, G.hands, p, PLAYERS[p].profile);
+                if (sc < worstS) { worstS = sc; bestIdx = i; }
+              });
+            }
+            nominatePoolCard(bestIdx);
+          }, 350);
+        }
+      } else {
+        G.phase = 'play';
+        render();
+        advanceTurn();
+      }
+    }
+
+    function nominatePoolCard(idx) {
+      if (G.phase !== 'nominate') return;
+      G.nominatedIdx = idx;
+      addLog(`${PLAYERS[G.trickLeader].name} put <b>${G.pool[idx].id}</b> on the line for Trick ${G.trick + 1}.`);
+      G.phase = 'play';
       render();
       advanceTurn();
     }
@@ -821,82 +893,122 @@
       const p = (G.trickLeader + G.turnOffset) % 4;
       if (p === 0) {
         render();
-        return; // Wait for human click
+        return;
       }
       const myGameId = G.gameId;
       setTimeout(() => {
         if (G.gameId !== myGameId || G.phase !== 'play') return;
         const hand = G.roundHands[p];
-        const curP = G.roundPrizes[G.trick];
-        const nextP = G.trick + 1 < G.roundPrizes.length ? G.roundPrizes[G.trick + 1] : 0;
-        const idx = chooseBotCard(hand, PLAYERS[p].profile, G.turnOffset, 4, curP, nextP, G.plays);
+        const idx = chooseBotCard(hand, PLAYERS[p].profile, G.turnOffset, 4, G.trick, G.plays, G.roundHands, p);
         const card = hand.splice(idx, 1)[0];
         G.plays.push({ player: p, card, handRemaining: hand.length });
         G.turnOffset++;
-        render();
-        advanceTurn();
-      }, 360);
+        if (G.turnOffset >= 4) {
+          finishTrick();
+        } else {
+          render();
+          advanceTurn();
+        }
+      }, 340);
     }
 
     function playHumanCard(cardIndex) {
       if (G.phase !== 'play') return;
-      const activePlayer = (G.trickLeader + G.turnOffset) % 4;
-      if (activePlayer !== 0) return;
+      if ((G.trickLeader + G.turnOffset) % 4 !== 0) return;
       const card = G.roundHands[0].splice(cardIndex, 1)[0];
       G.plays.push({ player: 0, card, handRemaining: G.roundHands[0].length });
       G.turnOffset++;
-      render();
-      advanceTurn();
+      if (G.turnOffset >= 4) {
+        finishTrick();
+      } else {
+        render();
+        advanceTurn();
+      }
     }
 
     function finishTrick() {
-      const prizeVal = G.roundPrizes[G.trick];
-      const res = resolveTrick(G.plays, prizeVal, G.round);
+      const res = resolveTrick(G.plays, G.trick, G.round);
       G.lastResult = res;
-      G.phase = 'trick_done';
 
       if (!res.winnerEntry) {
-        addLog(`R${G.round} T${G.trick + 1} (Prize ${prizeVal}): <b>Deadlock!</b> ${res.deadlockReason}`, 'deadlock');
-      } else {
-        const w = res.winnerEntry.player;
-        let awarded = prizeVal;
-        if (res.winnerEntry.effId === 'Midas' && awarded <= 2 && G.prizeDeck.length) {
-          awarded = G.prizeDeck.pop();
-          addLog(`Midas replaced ${prizeVal} with <b>${awarded}</b>!`);
-        }
-        G.wonPrizes[w].push(awarded);
+        addLog(`R${G.round} T${G.trick + 1}: <b>Deadlock!</b> ${res.deadlockReason}`, 'deadlock');
+        G.trickLeader = res.nextLeader;
+        G.phase = 'trick_done';
+        render();
+        return;
+      }
 
-        if (res.winnerEntry.effId === 'Showboat' && prizeVal !== 0 && G.prizeDeck.length) {
-          const extra = G.prizeDeck.pop();
-          G.wonPrizes[w].push(extra);
-          addLog(`Showboat drew extra Prize <b>${extra}</b>!`);
-        }
+      const w = res.winnerEntry.player;
+      const trickNum = G.trick + 1;
+      G.trickCardsWon[w].push(trickNum);
+      const countGain = res.winnerEffId === 'Showboat' ? 2 : 1;
+      G.tricksWon[w] += countGain;
 
-        for (const e of res.active) {
-          if (e.player === w || e.powerCanceled) continue;
-          if (e.effId === 'Martyr' && G.wonPrizes[w].length) {
-            const minIdx = G.wonPrizes[w].indexOf(Math.min(...G.wonPrizes[w]));
-            const lost = G.wonPrizes[w].splice(minIdx, 1)[0];
-            addLog(`Martyr forced ${PLAYERS[w].name} to discard Prize ${lost}.`);
-          } else if (e.effId === 'Pickpocket' && prizeVal >= 4 && G.prizeDeck.length) {
-            const stolen = G.prizeDeck.pop();
-            G.wonPrizes[e.player].push(stolen);
-            addLog(`Pickpocket drew Prize <b>${stolen}</b> for ${PLAYERS[e.player].name}!`);
+      for (const e of res.active) {
+        if (e.player === w || e.powerCanceled) continue;
+        if (e.effId === 'Martyr' && G.tricksWon[w] >= 2) {
+          G.tricksWon[w] -= 1;
+          addLog(`Martyr reduced ${PLAYERS[w].name}'s tricks won by 1!`);
+        } else if (e.effId === 'Pickpocket' && G.trick === 4 && G.tricksWon[w] >= 1) {
+          G.tricksWon[w] -= 1;
+          G.tricksWon[e.player] += 1;
+          addLog(`Pickpocket stole 1 trick won from ${PLAYERS[w].name}!`);
+        }
+      }
+
+      addLog(
+        `R${G.round} T${trickNum}: <b>${PLAYERS[w].name}</b> wins with ${res.winnerEntry.card.id} (${fmtVal(res.winnerEntry.effVal)})!`,
+        'win'
+      );
+
+      if (G.nominatedIdx !== -1) {
+        const draftedCard = G.pool.splice(G.nominatedIdx, 1)[0];
+        G.nominatedIdx = -1;
+        if (!G.draftedThisRound[w]) {
+          G.draftedThisRound[w] = true;
+          G.hands[w].push(draftedCard);
+          addLog(`${PLAYERS[w].name} claimed <b>${draftedCard.id}</b> for next round.`);
+        } else {
+          const candidates = [0, 1, 2, 3].filter((p) => !G.draftedThisRound[p]);
+          if (candidates.length === 1) {
+            const rec = candidates[0];
+            G.draftedThisRound[rec] = true;
+            G.hands[rec].push(draftedCard);
+            addLog(`${PLAYERS[w].name} already drafted — <b>${draftedCard.id}</b> goes to ${PLAYERS[rec].name}.`);
+          } else if (w === 0) {
+            G.pendingDraftCard = draftedCard;
+            G.trickLeader = res.nextLeader;
+            G.phase = 'elect';
+            render();
+            return;
+          } else {
+            candidates.sort((a, b) => G.tricksWon[a] - G.tricksWon[b]);
+            const rec = candidates[0];
+            G.draftedThisRound[rec] = true;
+            G.hands[rec].push(draftedCard);
+            addLog(`${PLAYERS[w].name} elected <b>${PLAYERS[rec].name}</b> to take <b>${draftedCard.id}</b>.`);
           }
         }
-
-        addLog(
-          `R${G.round} T${G.trick + 1} (Prize ${prizeVal}): <b>${PLAYERS[w].name}</b> wins with ${res.winnerEntry.card.id} (${fmtVal(res.winnerEntry.effVal)})!`,
-          'win'
-        );
       }
 
       G.trickLeader = res.nextLeader;
+      G.phase = 'trick_done';
+      render();
+    }
+
+    function electRecipient(playerId) {
+      if (G.phase !== 'elect' || !G.pendingDraftCard) return;
+      const card = G.pendingDraftCard;
+      G.pendingDraftCard = null;
+      G.draftedThisRound[playerId] = true;
+      G.hands[playerId].push(card);
+      addLog(`You elected <b>${PLAYERS[playerId].name}</b> to take <b>${card.id}</b>.`);
+      G.phase = 'trick_done';
       render();
     }
 
     function nextStepAfterTrick() {
-      if (G.trick + 1 < G.round) {
+      if (G.trick + 1 < 5) {
         G.trick++;
         startTrick();
       } else {
@@ -905,103 +1017,69 @@
     }
 
     function endRound() {
-      const scores = G.wonPrizes.map((arr, p) => ({
-        player: p,
-        total: arr.reduce((a, b) => a + b, 0),
-        maxPrize: arr.length ? Math.max(...arr) : -1,
-        count: arr.length,
-      }));
-      scores.sort((a, b) => b.total - a.total || b.maxPrize - a.maxPrize || b.count - a.count);
-      const rw = scores[0].player;
+      // Ensure any player who missed drafting due to a rare deadlock gets a remaining pool card
+      if (G.round < 6) {
+        for (let p = 0; p < 4; p++) {
+          if (!G.draftedThisRound[p] && G.pool.length) {
+            const c = G.pool.pop();
+            G.hands[p].push(c);
+            G.draftedThisRound[p] = true;
+            addLog(`${PLAYERS[p].name} received leftover <b>${c.id}</b>.`);
+          }
+        }
+      }
 
+      const scores = [0, 1, 2, 3].map((p) => ({
+        player: p,
+        tricks: G.tricksWon[p],
+        maxCard: G.trickCardsWon[p].length ? Math.max(...G.trickCardsWon[p]) : 0,
+      })).sort((a, b) => b.tricks - a.tricks || b.maxCard - a.maxCard);
+
+      const rw = scores[0].player;
       addLog(
-        `<b>End of Round ${G.round}:</b> ${scores.map((s) => `${PLAYERS[s.player].name}: ${s.total}`).join(' | ')} → <b>${PLAYERS[rw].name}</b> wins the round!`,
+        `<b>End of Round ${G.round}:</b> ${scores.map((s) => `${PLAYERS[s.player].name}: ${s.tricks}`).join(' | ')} → <b>${PLAYERS[rw].name}</b> wins the round!`,
         'round'
       );
 
-      if (G.round === 5) {
+      if (G.round === 6) {
         G.phase = 'gameover';
         G.gameWinner = rw;
         render();
         return;
       }
 
-      // Setup N+1 draft
-      G.draftPool = [];
-      for (let i = 0; i < 5; i++) G.draftPool.push(G.charDeck.pop());
-
-      const mode = document.getElementById('draftMode').value;
-      G.draftOrder = mode === 'winner_first'
-        ? scores.map((s) => s.player)
-        : [scores[0].player, scores[3].player, scores[2].player, scores[1].player];
-      G.draftCursor = 0;
       G.trickLeader = rw;
-      G.phase = 'draft';
-      render();
-      advanceDraft();
-    }
-
-    function advanceDraft() {
-      if (G.phase !== 'draft') return;
-      if (G.draftCursor >= 4) {
-        G.round++;
-        startRound();
-        return;
-      }
-      const p = G.draftOrder[G.draftCursor];
-      if (p === 0) {
-        render();
-        return;
-      }
-      const myGameId = G.gameId;
-      setTimeout(() => {
-        if (G.gameId !== myGameId || G.phase !== 'draft') return;
-        let bestIdx = 0, bestS = -1e9;
-        for (let i = 0; i < G.draftPool.length; i++) {
-          const sc = scoreDraftCard(G.draftPool[i], G.hands[p], PLAYERS[p].profile);
-          if (sc > bestS) { bestS = sc; bestIdx = i; }
-        }
-        const picked = G.draftPool.splice(bestIdx, 1)[0];
-        G.hands[p].push(picked);
-        addLog(`${PLAYERS[p].name} drafted <b>${picked.id}</b>.`);
-        G.draftCursor++;
-        if (G.draftCursor >= 4) {
-          G.round++;
-          startRound();
-        } else {
-          render();
-          advanceDraft();
-        }
-      }, 350);
-    }
-
-    function pickDraftCard(idx) {
-      if (G.phase !== 'draft' || G.draftOrder[G.draftCursor] !== 0) return;
-      const picked = G.draftPool.splice(idx, 1)[0];
-      G.hands[0].push(picked);
-      addLog(`You drafted <b>${picked.id}</b>.`);
-      G.draftCursor++;
-      if (G.draftCursor >= 4) {
-        G.round++;
-        startRound();
-      } else {
-        render();
-        advanceDraft();
-      }
+      G.round++;
+      startRound();
     }
 
     function cardHTML(card, opts = {}) {
-      const { clickable = false, onClick = '', entry = null, isWinner = false } = opts;
+      const { clickable = false, onClick = '', entry = null, isWinner = false, isNominated = false } = opts;
       const cls = ['card', card.color];
       if (clickable) cls.push('clickable');
       if (isWinner) cls.push('winner-card');
+      if (isNominated) cls.push('nominated-card');
       if (entry && entry.removed) cls.push('removed-card');
 
       let badge = '';
-      if (isWinner) badge = `<span class="card-badge badge-win">WINNER • ${fmtVal(entry.effVal)}</span>`;
+      if (isNominated) badge = `<span class="card-badge badge-nom">ON THE LINE</span>`;
+      else if (isWinner) badge = `<span class="card-badge badge-win">WINNER • ${fmtVal(entry.effVal)}</span>`;
       else if (entry && entry.removed) badge = `<span class="card-badge badge-dead">REMOVED</span>`;
       else if (entry && !entry.eligible) badge = `<span class="card-badge badge-dead">INELIGIBLE (${entry.notes.join(', ')})</span>`;
-      else if (entry) badge = `<span class="card-badge badge-eff">Eff: ${fmtVal(entry.effVal)}${entry.powerCanceled ? ' (Canceled)' : ''}</span>`;
+      else if (entry) badge = `<span class="card-badge badge-eff">Eff: ${fmtVal(entry.effVal)}${entry.powerCanceled && !card.isNumber ? ' (Canceled)' : ''}</span>`;
+
+      if (card.isNumber) {
+        return `
+          <div class="${cls.join(' ')}" ${onClick ? `onclick="${onClick}"` : ''}>
+            <div class="card-top">
+              <span class="card-val">${card.base}</span>
+              <span class="card-step">${COLOR_NAMES[card.color]}</span>
+            </div>
+            <div class="num-big">${card.base}<small>Number</small></div>
+            ${badge}
+          </div>
+        `;
+      }
 
       return `
         <div class="${cls.join(' ')}" ${onClick ? `onclick="${onClick}"` : ''}>
@@ -1021,10 +1099,8 @@
       const activeP = G.phase === 'play' ? (G.trickLeader + G.turnOffset) % 4 : -1;
 
       // Opponents
-      const oppEl = document.getElementById('opponents');
-      oppEl.innerHTML = [1, 2, 3].map((p) => {
-        const score = G.wonPrizes[p].reduce((a, b) => a + b, 0);
-        const remSet = new Set(G.roundHands[p].map((c) => c.id));
+      document.getElementById('opponents').innerHTML = [1, 2, 3].map((p) => {
+        const remSet = new Set(G.roundHands[p].filter((c) => !c.isNumber).map((c) => c.id));
         const chips = G.hands[p].map((c) =>
           `<span class="chip ${c.color}-chip ${remSet.has(c.id) ? '' : 'played'}" title="${c.power}">${c.id} (${fmtVal(c.base)})</span>`
         ).join('');
@@ -1032,47 +1108,53 @@
           <div class="player-box ${activeP === p ? 'active-turn' : ''} ${G.trickLeader === p ? 'leader-box' : ''}">
             <div class="p-head">
               <span class="p-name">${PLAYERS[p].name}</span>
-              <span class="p-tag">${PLAYERS[p].profile}</span>
+              <span class="p-tag">${G.draftedThisRound[p] ? 'Drafted ✓' : 'Needs Char'} • ${PLAYERS[p].profile}</span>
             </div>
             <div class="p-stats">
-              <span>Round Pts: <b>${score}</b></span>
-              <span>Prizes: <b>${G.wonPrizes[p].join(', ') || '—'}</b></span>
+              <span>Tricks: <b>${G.tricksWon[p]}</b></span>
+              <span>Cards: <b>${G.trickCardsWon[p].join(', ') || '—'}</b></span>
             </div>
-            <div class="known-chips">${chips}</div>
+            <div class="known-chips">${chips || '<span style="font-size:0.7rem;color:var(--muted);">No Characters yet</span>'}</div>
           </div>
         `;
       }).join('');
 
-      // Prize Row
-      document.getElementById('roundLabel').textContent = `Round ${G.round} / 5 • Trick ${Math.min(G.trick + 1, G.round)} / ${G.round}`;
-      document.getElementById('prizeList').innerHTML = G.roundPrizes.map((v, idx) => {
-        const cls = idx === G.trick && G.phase !== 'draft' && G.phase !== 'gameover' ? 'current' : idx < G.trick ? 'done' : '';
-        return `<div class="prize-card ${cls}">${v}<small>T${idx + 1}</small></div>`;
+      // Trick Cards Bar
+      document.getElementById('roundLabel').textContent = `Round ${G.round} / 6 (${6 - G.round} Number + ${G.round - 1} Char) • Trick ${G.trick + 1} / 5`;
+      document.getElementById('trickList').innerHTML = [1, 2, 3, 4, 5].map((num, idx) => {
+        const cls = idx === G.trick && G.phase !== 'gameover' ? 'current' : idx < G.trick ? 'done' : '';
+        return `<div class="trick-pip ${cls}">${num}<small>T${num}</small></div>`;
       }).join('');
 
-      // Draft Panel
-      const draftEl = document.getElementById('draftContainer');
-      if (G.phase === 'draft' && G.draftCursor < G.draftOrder.length) {
-        const curDrafter = G.draftOrder[G.draftCursor];
-        const yourTurn = curDrafter === 0;
-        draftEl.innerHTML = `
-          <div class="draft-panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <strong>Round ${G.round} Draft Pool (Pick 1 to keep for Round ${G.round + 1})</strong>
-              <span style="color:var(--gold);font-weight:700;">${yourTurn ? 'YOUR PICK!' : `${PLAYERS[curDrafter].name} is picking...`}</span>
+      // Draft Pool
+      const poolEl = document.getElementById('poolContainer');
+      if (G.round < 6 && G.pool.length > 0) {
+        const canNominate = G.phase === 'nominate' && G.trickLeader === 0;
+        poolEl.innerHTML = `
+          <div class="pool-bar ${canNominate ? 'picking' : ''}">
+            <div class="pool-head">
+              <strong>Round ${G.round} Character Pool</strong>
+              <span style="color:var(--gold);font-weight:700;">
+                ${canNominate ? 'YOU LEAD — Click a Character to put it on the line for this trick!' :
+                  G.nominatedIdx !== -1 ? `Playing for: ${G.pool[G.nominatedIdx].id}` :
+                  G.draftedThisRound.every((d) => d) ? 'All players drafted this round!' : 'Waiting for leader to nominate...'}
+              </span>
             </div>
-            <div class="hand-grid">
-              ${G.draftPool.map((c, idx) => cardHTML(c, { clickable: yourTurn, onClick: yourTurn ? `pickDraftCard(${idx})` : '' })).join('')}
+            <div class="pool-grid">
+              ${G.pool.map((c, idx) => cardHTML(c, {
+                clickable: canNominate,
+                onClick: canNominate ? `nominatePoolCard(${idx})` : '',
+                isNominated: idx === G.nominatedIdx,
+              })).join('')}
             </div>
           </div>
         `;
       } else {
-        draftEl.innerHTML = '';
+        poolEl.innerHTML = '';
       }
 
       // Trick Slots
-      const slotsEl = document.getElementById('trickSlots');
-      slotsEl.innerHTML = [0, 1, 2, 3].map((slotIdx) => {
+      document.getElementById('trickSlots').innerHTML = [0, 1, 2, 3].map((slotIdx) => {
         const play = G.plays[slotIdx];
         const entry = G.lastResult ? G.lastResult.entries[slotIdx] : null;
         const isWin = G.lastResult && G.lastResult.winnerEntry === entry && entry !== null;
@@ -1088,32 +1170,45 @@
         `;
       }).join('');
 
-      // Status & Next Button
+      // Status & Action Buttons
       const statusEl = document.getElementById('statusText');
-      const btnNext = document.getElementById('btnNext');
+      const actionsEl = document.getElementById('actionButtons');
+      actionsEl.innerHTML = '';
+
       if (G.phase === 'gameover') {
-        statusEl.innerHTML = `<span style="color:var(--gold);font-size:1.05rem;">Game Over! ${PLAYERS[G.gameWinner].name} wins Round 5 & the Game!</span>`;
-        btnNext.style.display = 'none';
+        statusEl.innerHTML = `<span style="color:var(--gold);font-size:1.05rem;">Game Over! ${PLAYERS[G.gameWinner].name} wins Round 6 & the Game!</span>`;
+      } else if (G.phase === 'elect') {
+        statusEl.innerHTML = `You won the trick and already drafted! <b>Elect who gets ${G.pendingDraftCard.id}:</b>`;
+        [1, 2, 3].filter((p) => !G.draftedThisRound[p]).forEach((p) => {
+          const btn = document.createElement('button');
+          btn.className = 'primary';
+          btn.textContent = `Give to ${PLAYERS[p].name}`;
+          btn.onclick = () => electRecipient(p);
+          actionsEl.appendChild(btn);
+        });
       } else if (G.phase === 'trick_done') {
         const res = G.lastResult;
         statusEl.innerHTML = res.winnerEntry
-          ? `<b>${PLAYERS[res.winnerEntry.player].name}</b> wins the trick${res.lowestWins ? ' (Flipper: Lowest Wins!)' : ''}! Next lead: <b>${PLAYERS[res.nextLeader].name}</b>.`
+          ? `<b>${PLAYERS[res.winnerEntry.player].name}</b> wins Trick ${G.trick + 1}${res.lowestWins ? ' (Flipper: Lowest Wins!)' : ''}! Next lead: <b>${PLAYERS[res.nextLeader].name}</b>.`
           : `<b>Deadlock:</b> ${res.deadlockReason} Next lead: <b>${PLAYERS[res.nextLeader].name}</b>.`;
-        btnNext.textContent = G.trick + 1 < G.round ? 'Next Trick' : (G.round < 5 ? 'End Round & Draft' : 'Finish Game');
-        btnNext.style.display = 'inline-block';
+        const btn = document.createElement('button');
+        btn.className = 'primary';
+        btn.textContent = G.trick + 1 < 5 ? 'Next Trick' : (G.round < 6 ? 'End Round & Deal Next' : 'Finish Game');
+        btn.onclick = nextStepAfterTrick;
+        actionsEl.appendChild(btn);
+      } else if (G.phase === 'nominate') {
+        statusEl.textContent = G.trickLeader === 0
+          ? 'You lead! Pick a Character Card from the pool above for this trick.'
+          : `${PLAYERS[G.trickLeader].name} is nominating a Character Card...`;
       } else if (G.phase === 'play') {
         statusEl.textContent = activeP === 0
           ? `Your turn to play! (Playing ${G.turnOffset === 0 ? '1st / Lead' : G.turnOffset === 3 ? '4th / Last' : `#${G.turnOffset + 1}`})`
           : `${PLAYERS[activeP].name} is thinking...`;
-        btnNext.style.display = 'none';
-      } else {
-        statusEl.textContent = 'Drafting for next round...';
-        btnNext.style.display = 'none';
       }
 
       // Your Hand
-      const myScore = G.wonPrizes[0].reduce((a, b) => a + b, 0);
-      document.getElementById('yourScore').textContent = `Round Pts: ${myScore} (Prizes: ${G.wonPrizes[0].join(', ') || '—'})`;
+      document.getElementById('yourScore').textContent =
+        `Tricks: ${G.tricksWon[0]} (Cards: ${G.trickCardsWon[0].join(', ') || '—'}) • ${G.draftedThisRound[0] ? 'Drafted ✓' : 'Needs Char'}`;
       const myTurn = G.phase === 'play' && activeP === 0;
       document.getElementById('yourHint').textContent = myTurn ? 'Click a card to play it' : '';
       document.getElementById('yourHand').innerHTML = G.roundHands[0]
@@ -1122,7 +1217,6 @@
     }
 
     document.getElementById('btnNewGame').addEventListener('click', startNewGame);
-    document.getElementById('btnNext').addEventListener('click', nextStepAfterTrick);
     startNewGame();
   </script>
 </body>
