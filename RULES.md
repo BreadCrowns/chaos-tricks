@@ -13,7 +13,7 @@
   * **Yellow:** `2, 3, 4, 5, 7, 10, 11, 12`
   * **Green:** `1, 2, 3, 5, 6, 7, 10, 11`
 * **36 Character Cards:** Unique power characters across **Red, Blue, Yellow, Green** (9 per color, Base Values `0–13` or `∞`).
-* **5 Numbered Trick Cards (`1, 2, 3, 4, 5`):** Used each round to track tricks won and break ties with zero memory.
+* **5 Trick / Point Cards (`1, 2, 3, 4, 5`):** In Rounds 1–5, placed in order (`1–5`) to track tricks won and break round ties. In **Round 6 (The Finale)**, shuffled face-up in a random row as **Victory Point** stakes!
 
 ---
 
@@ -66,8 +66,8 @@ Resolve the trick in this strict order:
 1. The winning player takes the current **Trick Card** (`1–5`) into their pile.
 2. Trigger any **Post-Trick** powers (*Showboat, Martyr, Pickpocket, Spoiler*).
 3. **Award the Character *(Rounds 1–5 only)*:**
-   * If the trick winner has **not** drafted a Character yet this round, they **claim** the nominated Character Card (set aside for next round).
-   * If the trick winner **already** drafted a Character this round, **they elect any player** who hasn't drafted yet this round to take that Character Card!
+   * The trick winner **chooses any player who hasn't drafted a Character yet this round (including themselves)** to take the nominated Character Card!
+   * *(This means even if you haven't drafted yet, you can still dump an unwanted Character onto an opponent and hold out for a better one later in the round.)*
 4. The **winner of the trick leads the next trick** (unless a losing *Spoiler* overrides this—if multiple *Spoiler*s lost, the last one played leads).
 
 ---
@@ -78,7 +78,7 @@ After all 5 tricks of Round $R$ are finished:
    * **Tiebreaker:** Highest numbered **Trick Card** won (`5 > 4 > 3 > 2 > 1`). Zero memory required!
 2. *(Rounds 1–5)* Discard any leftover un-drafted Character Card from the Draft Pool. Return your played Character Cards + your newly drafted Character to your hand for next round.
 3. The **Round Winner** leads Trick 1 of the next round.
-4. **Round 6 (Finale):** The **winner of Round 6 wins the game!**
+4. **Round 6 (The Point Finale):** In Round 6, the `1–5` cards are shuffled into a random row of **Point Stakes**. Keep the Point Card for every trick you win—**highest total points in Round 6 wins the game!** *(Tiebreaker: highest single Point Card won.)*
 
 ---
 
@@ -94,8 +94,8 @@ After all 5 tricks of Round $R$ are finished:
 | **Blitz** | 7 | 2 | `+3` value if played 1st or 2nd in the trick. |
 | **Rival** | 6 | 2 | `+4` value if another Red card is in this trick. |
 | **Hothead** | 13 | 3 | Cannot win if a Blue card is in this trick. |
-| **Showboat** | 8 | Post | If this card wins, it counts as `2` tricks won this round. |
-| **Martyr** | 1 | Post | If this card loses and the winner has `2+` tricks won, the winner loses `1` trick won. |
+| **Showboat** | 8 | Post | Counts as `2` tricks won in R1–R5; in Round 6, **doubles** the points of the trick won. |
+| **Martyr** | 1 | Post | If this card loses and winner has `2+` Trick/Point cards, winner discards their lowest one. |
 
 ### Blue
 | Card | Base | Step | Power |
@@ -121,7 +121,7 @@ After all 5 tricks of Round $R$ are finished:
 | **Tiebreaker** | 9 | 4 | Wins any tie it is part of, even if played later. |
 | **Spoiler** | 2 | Post | If this card loses, its owner still leads the next trick. |
 | **Midas** | 9 | Post/2 | Effective value becomes `13` if any Number Card (`1–12`) is in this trick. |
-| **Pickpocket** | 6 | Post | If this card loses on **Trick 5**, steal `1` trick won from the winner. |
+| **Pickpocket** | 6 | Post | If this card loses on **Trick 5**, steal `1` trick won (or `1` Point in R6) from the winner. |
 
 ### Green
 | Card | Base | Step | Power |

@@ -803,6 +803,7 @@
         roundHands: [[], [], [], []],
         tricksWon: [0, 0, 0, 0],
         trickCardsWon: [[], [], [], []],
+        trickRow: [1, 2, 3, 4, 5],
         round: 1,
         trick: 0,
         trickLeader: Math.floor(Math.random() * 4),
@@ -829,6 +830,7 @@
       });
       G.tricksWon = [0, 0, 0, 0];
       G.trickCardsWon = [[], [], [], []];
+      G.trickRow = G.round === 6 ? shuffle([1, 2, 3, 4, 5]) : [1, 2, 3, 4, 5];
       G.pool = G.round < 6 ? Array.from({ length: 5 }, () => G.charDeck.pop()) : [];
       G.draftedThisRound = [false, false, false, false];
       G.trick = 0;
@@ -939,55 +941,63 @@
       }
 
       const w = res.winnerEntry.player;
-      const trickNum = G.trick + 1;
-      G.trickCardsWon[w].push(trickNum);
-      const countGain = res.winnerEffId === 'Showboat' ? 2 : 1;
-      G.tricksWon[w] += countGain;
+      const trickVal = G.trickRow[G.trick];
+      G.trickCardsWon[w].push(trickVal);
+      if (G.round === 6) {
+        G.tricksWon[w] += res.winnerEffId === 'Showboat' ? trickVal * 2 : trickVal;
+      } else {
+        G.tricksWon[w] += res.winnerEffId === 'Showboat' ? 2 : 1;
+      }
 
       for (const e of res.active) {
         if (e.player === w || e.powerCanceled) continue;
-        if (e.effId === 'Martyr' && G.tricksWon[w] >= 2) {
-          G.tricksWon[w] -= 1;
-          addLog(`Martyr reduced ${PLAYERS[w].name}'s tricks won by 1!`);
+        if (e.effId === 'Martyr' && G.trickCardsWon[w].length >= 2) {
+          const minCard = Math.min(...G.trickCardsWon[w]);
+          G.trickCardsWon[w].splice(G.trickCardsWon[w].indexOf(minCard), 1);
+          G.tricksWon[w] -= G.round === 6 ? minCard : 1;
+          addLog(`Martyr forced ${PLAYERS[w].name} to discard ${G.round === 6 ? minCard + ' Pt' : 'Trick ' + minCard}!`);
         } else if (e.effId === 'Pickpocket' && G.trick === 4 && G.tricksWon[w] >= 1) {
           G.tricksWon[w] -= 1;
           G.tricksWon[e.player] += 1;
-          addLog(`Pickpocket stole 1 trick won from ${PLAYERS[w].name}!`);
+          addLog(`Pickpocket stole 1 ${G.round === 6 ? 'Point' : 'trick'} from ${PLAYERS[w].name}!`);
         }
       }
 
       addLog(
-        `R${G.round} T${trickNum}: <b>${PLAYERS[w].name}</b> wins with ${res.winnerEntry.card.id} (${fmtVal(res.winnerEntry.effVal)})!`,
+        `R${G.round} T${G.trick + 1}${G.round === 6 ? ` (${trickVal} Pts)` : ''}: <b>${PLAYERS[w].name}</b> wins with ${res.winnerEntry.card.id} (${fmtVal(res.winnerEntry.effVal)})!`,
         'win'
       );
 
       if (G.nominatedIdx !== -1) {
         const draftedCard = G.pool.splice(G.nominatedIdx, 1)[0];
         G.nominatedIdx = -1;
-        if (!G.draftedThisRound[w]) {
-          G.draftedThisRound[w] = true;
-          G.hands[w].push(draftedCard);
-          addLog(`${PLAYERS[w].name} claimed <b>${draftedCard.id}</b> for next round.`);
+        const candidates = [0, 1, 2, 3].filter((p) => !G.draftedThisRound[p]);
+        if (candidates.length === 1) {
+          const rec = candidates[0];
+          G.draftedThisRound[rec] = true;
+          G.hands[rec].push(draftedCard);
+          addLog(`<b>${draftedCard.id}</b> goes to ${PLAYERS[rec].name} (last un-drafted player).`);
+        } else if (w === 0) {
+          G.pendingDraftCard = draftedCard;
+          G.trickLeader = res.nextLeader;
+          G.phase = 'elect';
+          render();
+          return;
         } else {
-          const candidates = [0, 1, 2, 3].filter((p) => !G.draftedThisRound[p]);
-          if (candidates.length === 1) {
-            const rec = candidates[0];
-            G.draftedThisRound[rec] = true;
-            G.hands[rec].push(draftedCard);
-            addLog(`${PLAYERS[w].name} already drafted — <b>${draftedCard.id}</b> goes to ${PLAYERS[rec].name}.`);
-          } else if (w === 0) {
-            G.pendingDraftCard = draftedCard;
-            G.trickLeader = res.nextLeader;
-            G.phase = 'elect';
-            render();
-            return;
-          } else {
-            candidates.sort((a, b) => G.tricksWon[a] - G.tricksWon[b]);
-            const rec = candidates[0];
-            G.draftedThisRound[rec] = true;
-            G.hands[rec].push(draftedCard);
-            addLog(`${PLAYERS[w].name} elected <b>${PLAYERS[rec].name}</b> to take <b>${draftedCard.id}</b>.`);
+          // Bot decides: keep if un-drafted & card is decent (base >= 6 or Infinity), else dump on weakest
+          let rec = w;
+          if (G.draftedThisRound[w] || (draftedCard.base < 6 && G.trick < 3)) {
+            const others = candidates.filter((p) => p !== w);
+            others.sort((a, b) => G.tricksWon[a] - G.tricksWon[b]);
+            rec = others.length ? others[0] : w;
           }
+          G.draftedThisRound[rec] = true;
+          G.hands[rec].push(draftedCard);
+          addLog(
+            rec === w
+              ? `${PLAYERS[w].name} kept <b>${draftedCard.id}</b>.`
+              : `${PLAYERS[w].name} gave <b>${draftedCard.id}</b> to <b>${PLAYERS[rec].name}</b>.`
+          );
         }
       }
 
@@ -1119,11 +1129,13 @@
         `;
       }).join('');
 
-      // Trick Cards Bar
-      document.getElementById('roundLabel').textContent = `Round ${G.round} / 6 (${6 - G.round} Number + ${G.round - 1} Char) • Trick ${G.trick + 1} / 5`;
-      document.getElementById('trickList').innerHTML = [1, 2, 3, 4, 5].map((num, idx) => {
+      // Trick / Point Cards Bar
+      document.getElementById('roundLabel').textContent = G.round === 6
+        ? `Round 6 / 6 — POINT FINALE • Trick ${G.trick + 1} / 5`
+        : `Round ${G.round} / 6 (${6 - G.round} Number + ${G.round - 1} Char) • Trick ${G.trick + 1} / 5`;
+      document.getElementById('trickList').innerHTML = G.trickRow.map((num, idx) => {
         const cls = idx === G.trick && G.phase !== 'gameover' ? 'current' : idx < G.trick ? 'done' : '';
-        return `<div class="trick-pip ${cls}">${num}<small>T${num}</small></div>`;
+        return `<div class="trick-pip ${cls}">${num}<small>${G.round === 6 ? 'PTS' : `T${idx + 1}`}</small></div>`;
       }).join('');
 
       // Draft Pool
@@ -1178,11 +1190,11 @@
       if (G.phase === 'gameover') {
         statusEl.innerHTML = `<span style="color:var(--gold);font-size:1.05rem;">Game Over! ${PLAYERS[G.gameWinner].name} wins Round 6 & the Game!</span>`;
       } else if (G.phase === 'elect') {
-        statusEl.innerHTML = `You won the trick and already drafted! <b>Elect who gets ${G.pendingDraftCard.id}:</b>`;
-        [1, 2, 3].filter((p) => !G.draftedThisRound[p]).forEach((p) => {
+        statusEl.innerHTML = `You won the trick! <b>Choose who gets ${G.pendingDraftCard.id}:</b>`;
+        [0, 1, 2, 3].filter((p) => !G.draftedThisRound[p]).forEach((p) => {
           const btn = document.createElement('button');
           btn.className = 'primary';
-          btn.textContent = `Give to ${PLAYERS[p].name}`;
+          btn.textContent = p === 0 ? 'Take It Yourself' : `Give to ${PLAYERS[p].name}`;
           btn.onclick = () => electRecipient(p);
           actionsEl.appendChild(btn);
         });
